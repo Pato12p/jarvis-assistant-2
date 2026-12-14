@@ -1,0 +1,6 @@
+# The repository currently contains no application code (only README.md),
+# so there is no framework, package manager or build step. Netlify deploys
+# the repository root as-is. Once an app is added, set `command` and update
+# `publish` to the folder the build writes to (e.g. "dist" or "build").
+[build]
+  publish = "."
