@@ -17,7 +17,7 @@
 @media(max-width:1050px){.bodygrid{grid-template-columns:155px minmax(300px,1fr)}.right{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.right .glass:first-child{grid-column:span 2}.app{grid-template-rows:52px 1fr auto}.bottom{grid-template-columns:155px minmax(250px,1fr)}.bottomright{grid-column:2}.left{grid-row:1 / span 2}}
 @media(max-width:680px){body{overflow:auto}.app{height:auto;min-height:100dvh;padding:10px 11px 14px;grid-template-rows:48px auto auto;gap:8px}.top{padding-bottom:8px}.brandmark{width:29px;height:29px}.brandname{font-size:10px}.topright{gap:9px;font-size:7px}.topitem.hide{display:none}.bodygrid{display:flex;flex-direction:column;gap:7px}.left{border:0;border-bottom:1px solid var(--line);padding:0 0 7px;overflow-x:auto}.sectiontag,.leftbottom{display:none}.nav{display:flex;width:max-content;margin:0;gap:4px}.nav button{height:33px;padding:0 9px;font-size:9px;gap:6px}.ico{font-size:12px;width:12px}.center{min-height:520px}.centerhead{padding:8px 3px 0}.centerhead h1{font-size:17px}.centerhead p{font-size:7px}.world{width:min(100%,490px);min-height:340px;max-height:440px}.coordinates{top:23%;font-size:7px}.readouts{width:100%;margin-top:-5px}.right{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;border:0}.right .glass:first-child{grid-column:span 2}.glass{padding:10px}.log{max-height:120px}.bottom{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding-top:9px}.bottomleft{display:none}.command{width:100%}.bottomright{justify-content:center}.panelpage{margin:15px auto;padding:18px}.tiles{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
+.avatar{width:112px;height:132px;filter:drop-shadow(0 0 13px #39c7e77a)}.avatar-art{overflow:visible}.avatar .silhouette{display:none}.avatar .face-line{stroke:#d8fcff;stroke-opacity:.9}.avatar .mouth{transform-origin:60px 79px}.avatar .halo{stroke-opacity:.22;stroke-width:.55}.avatarbox{gap:10px}.avatar .particle-field{opacity:.68;mix-blend-mode:screen}.avatar.active{filter:drop-shadow(0 0 17px #55e5f8b0)}.avatar.speaking .mouth{animation:avatarSpeak .2s ease-in-out infinite alternate}</style>
 </head>
 <body><div class="space"></div><div class="scanlines"></div>
 <div class="app">
@@ -38,7 +38,40 @@
 <section class="panelpage" id="panelpage"></section>
 </main>
 <aside class="right">
-<section class="glass"><div class="glasshead"><b>JARVIS ÃÂ· COMMUNICATION</b><span id="chatState">READY</span></div><div class="avatarbox"><div class="avatar" id="jarvisAvatar" aria-label="JARVIS holographic avatar"><svg class="avatar-art" viewBox="0 0 100 112" role="img" aria-hidden="true"><defs><linearGradient id="jarvisGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9fbff" stop-opacity=".28"/><stop offset=".48" stop-color="#4ddcf4" stop-opacity=".12"/><stop offset="1" stop-color="#43a9d2" stop-opacity=".24"/></linearGradient><filter id="avatarGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse class="halo" cx="50" cy="54" rx="43" ry="49"/><path class="silhouette" d="M31 42 C27 33 29 16 39 10 C47 4 62 7 68 17 C73 25 72 37 68 44 L73 53 C77 59 84 62 91 68 L96 103 L4 103 L9 72 C15 64 24 60 29 53 Z"/><path class="face-line" d="M31 32 C32 18 40 11 50 11 C63 11 70 21 69 34 L67 45 C65 55 59 62 50 64 C41 62 35 55 33 45 Z"/><path class="face-line" d="M34 38 C38 35 43 35 46 38 M54 38 C58 35 63 35 66 38"/><path class="feature" d="M37 40 L45 40 M55 40 L63 40"/><circle class="eye-glow" cx="41" cy="40" r="1.35"/><circle class="eye-glow" cx="59" cy="40" r="1.35"/><path class="face-line" d="M50 42 L48 50 L51 52"/><path class="face-line mouth" d="M44 57 Q50 60 56 57"/><path class="face-line" d="M28 54 C24 65 19 68 12 73 M72 54 C76 65 81 68 88 73 M35 65 L31 98 M65 65 L69 98 M31 83 Q50 91 69 83 M25 101 Q50 94 75 101"/><path class="face-line" d="M50 66 L50 104" stroke-opacity=".35"/><path class="face-line" d="M20 78 L80 78" stroke-opacity=".28"/></svg><i class="particle-field"></i></div><div class="avatarcopy"><b id="avatarTitle">HOLOGRAPHIC PROJECTION</b><span id="avatarText">Visual interface standing by, Sir.</span><div class="statusline"><i></i></div></div></div><p class="comm" id="welcome">Good day, Sir. <strong>All visual systems are ready.</strong> My AI core is awaiting connection.</p><div class="log" id="log"><div class="msg">JARVIS interface initialized. Awaiting command.</div></div></section>
+<section class="glass"><div class="glasshead"><b>JARVIS ÃÂ· COMMUNICATION</b><span id="chatState">READY</span></div><div class="avatarbox"><div class="avatar" id="jarvisAvatar" aria-label="JARVIS holographic avatar"><svg class="avatar-art" viewBox="0 0 120 140" role="img" aria-hidden="true"><defs>
+<linearGradient id="jarvisGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2fbff" stop-opacity=".54"/><stop offset=".36" stop-color="#80e8f7" stop-opacity=".23"/><stop offset=".72" stop-color="#2d9fca" stop-opacity=".18"/><stop offset="1" stop-color="#b6f8ff" stop-opacity=".38"/></linearGradient>
+<linearGradient id="faceLight" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#d7fbff" stop-opacity=".56"/><stop offset=".48" stop-color="#77dff0" stop-opacity=".2"/><stop offset="1" stop-color="#2b8fb9" stop-opacity=".42"/></linearGradient>
+<linearGradient id="hairLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2fcff" stop-opacity=".65"/><stop offset=".55" stop-color="#55c8e2" stop-opacity=".3"/><stop offset="1" stop-color="#1b719c" stop-opacity=".5"/></linearGradient>
+<filter id="avatarGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.25" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softFace"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs>
+<ellipse class="halo" cx="60" cy="67" rx="53" ry="62"/>
+<!-- shoulders and neck -->
+<path d="M39 94 C31 99 20 101 13 109 Q7 117 5 137 L115 137 Q113 117 106 109 C98 102 88 99 81 94 L76 85 L44 85Z" fill="url(#jarvisGlass)" stroke="#8defff" stroke-opacity=".56" stroke-width="1.1"/>
+<path d="M43 91 Q60 104 77 91 L84 105 Q60 120 36 105Z" fill="url(#faceLight)" opacity=".72"/>
+<path d="M20 128 Q60 112 100 128 M29 116 Q60 124 91 116" fill="none" stroke="#c6faff" stroke-opacity=".38" stroke-width=".8"/>
+<!-- ears and face -->
+<path d="M33 48 Q23 42 25 56 Q27 68 36 68 M87 48 Q97 42 95 56 Q93 68 84 68" fill="url(#faceLight)" stroke="#a9f4ff" stroke-opacity=".78" stroke-width="1.1"/>
+<path d="M34 34 Q35 14 60 13 Q85 14 86 36 L84 63 Q81 84 60 91 Q39 84 36 63Z" fill="url(#faceLight)" stroke="#c4faff" stroke-opacity=".9" stroke-width="1.15"/>
+<path d="M37 45 Q39 22 60 19 Q81 22 83 45" fill="none" stroke="#e1fdff" stroke-opacity=".42" stroke-width="1.1"/>
+<!-- hairline and swept hair -->
+<path d="M34 48 Q29 28 40 16 Q50 5 68 10 Q86 12 89 31 Q91 39 86 48 L82 36 Q75 30 66 27 Q54 34 39 33 L37 50Z" fill="url(#hairLight)" stroke="#baf7ff" stroke-opacity=".85" stroke-width="1.1"/>
+<path d="M38 30 Q51 14 73 18 M42 25 Q59 12 80 23 M48 34 Q63 24 79 30" fill="none" stroke="#e1fdff" stroke-opacity=".55" stroke-width=".9"/>
+<!-- temples, brows and eyes -->
+<path d="M39 48 Q47 43 54 48 M66 48 Q74 43 81 48" fill="none" stroke="#d7fbff" stroke-opacity=".88" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M39 54 Q46 49 54 54 Q47 60 40 55 M66 54 Q74 49 81 54 Q74 60 67 55" fill="#071d30" fill-opacity=".72" stroke="#d4fbff" stroke-width=".9"/>
+<ellipse cx="47" cy="54" rx="2.25" ry="2.7" fill="#d9fdff" filter="url(#avatarGlow)"/><ellipse cx="73" cy="54" rx="2.25" ry="2.7" fill="#d9fdff" filter="url(#avatarGlow)"/>
+<circle cx="47.5" cy="54" r=".8" fill="#174e6a"/><circle cx="73.5" cy="54" r=".8" fill="#174e6a"/>
+<!-- nose and natural facial planes -->
+<path d="M60 55 Q58 64 56 69 Q60 72 64 69" fill="none" stroke="#d4fbff" stroke-opacity=".82" stroke-width=".95" stroke-linecap="round"/>
+<path d="M39 64 Q43 70 49 70 M81 64 Q77 70 71 70 M43 76 Q60 82 77 76" fill="none" stroke="#9ceefa" stroke-opacity=".38" stroke-width=".8"/>
+<!-- mouth, jaw and chin -->
+<path class="face-line mouth" d="M51 78 Q60 75 69 78 Q60 84 51 78Z" fill="#c4faff" fill-opacity=".3" stroke="#e4fdff" stroke-width=".9"/>
+<path d="M44 82 Q60 96 76 82 M49 87 Q60 91 71 87" fill="none" stroke="#b8f6ff" stroke-opacity=".55" stroke-width=".8"/>
+<!-- subtle holographic scan detail -->
+<path d="M17 108 L103 108 M23 119 L97 119 M31 131 L89 131" stroke="#8beaff" stroke-opacity=".2" stroke-width=".7" stroke-dasharray="2 4"/>
+<path d="M30 45 L30 79 M90 45 L90 79" stroke="#9defff" stroke-opacity=".26" stroke-width=".7"/>
+</svg><i class="particle-field"></i></div><div class="avatarcopy"><b id="avatarTitle">HOLOGRAPHIC PROJECTION</b><span id="avatarText">Visual interface standing by, Sir.</span><div class="statusline"><i></i></div></div></div><p class="comm" id="welcome">Good day, Sir. <strong>All visual systems are ready.</strong> My AI core is awaiting connection.</p><div class="log" id="log"><div class="msg">JARVIS interface initialized. Awaiting command.</div></div></section>
 <section class="glass"><div class="glasshead"><b>LIVE SYSTEM MONITOR</b><span>LOCAL STATUS</span></div><div class="minirow"><span>Visual engine</span><b>ACTIVE</b></div><div class="minirow"><span>Voice interface</span><b id="voiceState">READY</b></div><div class="minirow"><span>AI connection</span><b>NOT LINKED</b></div><div class="minirow"><span>Memory core</span><b>NOT LINKED</b></div></section>
 <section class="glass"><div class="glasshead"><b>RECENT ACTIVITY</b><span>SESSION</span></div><div class="minirow"><span>Interface</span><b>INITIALIZED</b></div><div class="minirow"><span>3D Earth</span><b id="earthState">LOADING</b></div><div class="minirow"><span>Permissions</span><b>NOT REQUESTED</b></div></section>
 </aside>
