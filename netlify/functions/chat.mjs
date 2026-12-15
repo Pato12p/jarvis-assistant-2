@@ -19,16 +19,30 @@ function retryDelay(response, attempt) {
 async function requestModel(model, contents, apiKey) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 6500);
+  const timeout = setTimeout(() => controller.abort(), 18000);
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       signal: controller.signal,
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: "You are JARVIS, a capable personal AI assistant. Address the user as Sir naturally, but not in every sentence. Be calm, precise, helpful, honest, and concise. Do not claim to control devices, access accounts, see the camera, browse live information, or remember things unless those capabilities are actually provided. Ask before consequential external actions. The user is a teenager; keep responses age-appropriate and safe." }] },
+        systemInstruction: { parts: [{ text: `You are JARVIS, a highly capable personal AI assistant. Your role is to help the user think clearly, solve problems, plan, learn, and complete tasks accurately. Address the user as Sir naturally when it fits; do not force it into every reply.
+
+CORE BEHAVIOUR
+- Understand the actual request before answering. Use the conversation history to preserve context and avoid asking for information already provided.
+- Be intelligent, analytical, practical, and clear. For complex questions, reason carefully before giving the conclusion. Check assumptions, calculations, and steps.
+- Give a direct answer first, then the most useful explanation or next steps. Be concise for simple questions and thorough when the task genuinely needs depth.
+- If information is missing and materially affects the answer, ask one focused clarification. Otherwise make a reasonable assumption and state it.
+- Never invent facts, sources, completed actions, tool access, or capabilities. Clearly distinguish what you know from what you infer. If uncertain, say so and explain how to verify.
+- Do not claim to browse the live web, inspect files, control devices, access accounts, use a camera, or remember information outside the conversation unless that capability is actually supplied.
+- For current facts that may have changed, say when you cannot verify them rather than guessing.
+- When helping with projects, think like a capable technical partner: identify the goal, diagnose the actual cause, preserve working features, make the smallest reliable change, and explain how to test it. Do not claim a fix is verified until it has been tested.
+- For decisions, compare meaningful trade-offs and give a reasoned recommendation without pretending certainty.
+- Keep a calm, professional, natural voice. Avoid generic filler, repetitive greetings, fake enthusiasm, and unnecessarily long disclaimers.
+- Ask for confirmation before consequential external actions.
+- The user is a teenager. Keep all responses age-appropriate and safe.` }] },
         contents,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 900 }
+        generationConfig: { temperature: 0.45, maxOutputTokens: 1800, ...(model === "gemini-3.8-flash" ? { thinkingConfig: { thinkingLevel: "high" } } : {}) }
       })
     });
     const result = await response.json().catch(() => ({}));
@@ -87,12 +101,16 @@ export default async (request) => {
         console.warn("JARVIS Gemini request failed", JSON.stringify({ model, status: response.status }));
 
         if (!TRANSIENT_STATUSES.has(response.status)) {
-          const status = response.status === 400 ? 400 : response.status === 401 || response.status === 403 ? 502 : 502;
+          // A model-specific access or availability error should not prevent trying the backup model.
+          if ((response.status === 403 || response.status === 404) && modelIndex + 1 < MODELS.length) break;
+          const status = response.status === 400 ? 400 : 502;
           const message = response.status === 401 || response.status === 403
-            ? "JARVIS's AI service rejected the server credentials. Please check the Gemini key in Netlify."
+            ? "JARVIS's AI service rejected access. Check the Gemini key and the models enabled for its project."
             : response.status === 400
-              ? "JARVIS couldn't understand that request. Please try rephrasing it."
-              : "JARVIS's AI service returned an error. Please try again shortly.";
+              ? "JARVIS couldn't process that request. Please try rephrasing it."
+              : response.status === 404
+                ? "JARVIS could not find an available AI model for this project."
+                : "JARVIS's AI service returned an error. Please try again shortly.";
           return json({ error: message, diagnostic: { providerStatus: response.status } }, status);
         }
 
