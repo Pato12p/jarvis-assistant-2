@@ -304,4 +304,27 @@ function initCore(){
 }
 initAvatarParticles();mode(false);initCore();
 </script>
+
+<script>
+// Keep Netlify's one-hour team-login session fresh while JARVIS stays open.
+(()=>{
+  const key='jarvis-netlify-sso-refresh-at';
+  async function checkProtectionSession(){
+    try{
+      const response=await fetch(window.location.href,{method:'HEAD',cache:'no-store',credentials:'same-origin'});
+      const secondsLeft=Number(response.headers.get('Netlify-Site-Protection-Expires-In'));
+      if(!Number.isFinite(secondsLeft)) return;
+      if(secondsLeft<90){
+        const last=Number(sessionStorage.getItem(key)||0);
+        if(Date.now()-last>300000){
+          sessionStorage.setItem(key,String(Date.now()));
+          window.location.reload();
+        }
+      }
+    }catch(e){}
+  }
+  checkProtectionSession();
+  window.setInterval(checkProtectionSession,300000);
+})();
+</script>
 </body></html>
