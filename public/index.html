@@ -76,7 +76,7 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 .world:before{width:68%;background:radial-gradient(circle,rgba(25,166,211,.17),rgba(6,34,53,.08) 48%,transparent 72%);filter:blur(35px)}
 #coreCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
 .core-aura{position:absolute;width:48%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(61,202,246,.15),rgba(23,104,147,.07) 48%,transparent 72%);filter:blur(22px);animation:pulse 4s ease-in-out infinite}
-.core-rings{position:absolute;width:78%;aspect-ratio:1;border:1px solid rgba(111,220,244,.10);border-radius:50%;box-shadow:0 0 50px rgba(45,173,213,.06),inset 0 0 45px rgba(45,173,213,.045);pointer-events:none}
+.core-rings{position:absolute;width:90%;aspect-ratio:1;border:1px solid rgba(111,220,244,.10);border-radius:50%;box-shadow:0 0 50px rgba(45,173,213,.06),inset 0 0 45px rgba(45,173,213,.045);pointer-events:none}
 .core-rings i{position:absolute;inset:8%;border:1px solid rgba(120,220,245,.09);border-radius:50%;transform:rotateX(68deg) rotateZ(22deg)}
 .core-rings i:nth-child(2){inset:18%;transform:rotateY(68deg) rotateZ(-28deg)}.core-rings i:nth-child(3){inset:2%;transform:rotateX(75deg) rotateZ(-35deg);border-color:rgba(120,220,245,.07)}
 .corecaption{position:absolute;z-index:4;top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-align:center;text-shadow:0 0 12px rgba(79,205,238,.7),0 0 28px rgba(35,174,224,.45)}
@@ -185,7 +185,7 @@ function initCore(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(34,Math.max(.5,(canvas.clientWidth||600)/(canvas.clientHeight||420)),.1,100);camera.position.set(0,0,5.7);
-  const rig=new THREE.Group();rig.scale.setScalar(1.25);scene.add(rig);
+  const rig=new THREE.Group();rig.scale.setScalar(1.5);scene.add(rig);
   const cyan=0x69dcff,ice=0xc8f7ff,blue=0x147eae;
   // A layered, translucent plasma sphere rather than a solid geometric object.
   const shell=new THREE.Mesh(new THREE.SphereGeometry(.88,96,72),new THREE.MeshPhysicalMaterial({color:0x1b7898,metalness:.18,roughness:.2,transmission:.72,transparent:true,opacity:.17,thickness:.65,clearcoat:1,clearcoatRoughness:.12,side:THREE.DoubleSide,depthWrite:false}));rig.add(shell);
