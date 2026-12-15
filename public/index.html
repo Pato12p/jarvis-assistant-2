@@ -38,6 +38,19 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 \n
 .world>.command{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:min(88%,600px);z-index:8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media(max-width:680px){.world>.command{width:94%;bottom:13%}}
+
+/* SKETCH LAYOUT: navigation left, Earth center, response + avatar right, command bar below */
+.world>.command{position:static;left:auto;bottom:auto;transform:none;width:auto;backdrop-filter:none;-webkit-backdrop-filter:none}
+.bottom{grid-template-columns:minmax(145px,190px) minmax(0,1fr) minmax(130px,190px);gap:16px}
+.bottom .command{width:100%;min-width:0}
+.right{display:flex;flex-direction:column;gap:12px}
+.right .glass:first-child{grid-column:auto;flex:1;min-height:170px}
+.right .glass:nth-child(2){flex:0 0 auto;min-height:180px}
+.right .glass:nth-child(2) .avatarbox{justify-content:center;min-height:145px}
+.right .glass:nth-child(2) .avatar{width:112px;height:132px}
+.right .glass:nth-child(2) .avatarcopy{max-width:115px}
+@media(max-width:1050px){.bottom{grid-template-columns:155px minmax(250px,1fr)}.bottom .command{grid-column:2}.bottomright{grid-column:2}.right{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.right .glass:first-child,.right .glass:nth-child(2){grid-column:span 1;min-height:180px}}
+@media(max-width:680px){.bottom{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding-top:9px}.bottomleft{display:none}.bottom .command{width:100%}.bottomright{justify-content:center}.right{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;border:0}.right .glass:first-child,.right .glass:nth-child(2){grid-column:span 1;min-height:0}.right .glass:nth-child(2) .avatarbox{flex-direction:column;gap:4px;min-height:120px}.right .glass:nth-child(2) .avatar{width:84px;height:100px}.right .glass:nth-child(2) .avatarcopy{text-align:center;font-size:8px}}
 </style>
 </head>
 <body><div class="space"></div><div class="scanlines"></div>
@@ -53,13 +66,13 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 <main class="center">
 <div class="centerhead"><div><h1 id="pageTitle">GOOD DAY, SIR.</h1><p id="pageSub">PERSONAL INTELLIGENCE · COMMAND DECK</p></div><span class="mode" id="modePill">STANDBY MODE</span></div>
 <div id="assistantView" style="width:100%;display:flex;flex-direction:column;align-items:center;flex:1;min-height:0">
-<div class="world" id="world"><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbitpath"></div><div class="earthfallback" id="earthFallback"></div><canvas id="earthCanvas" aria-label="Realistic interactive 3D Earth"></canvas><div class="coordinates">LAT <span id="lat">30.2672° N</span><br>LON <span id="lon">97.7431° W</span><br>ALT 000 KM</div><div class="coordinates right">GLOBAL<br>NETWORK<br>STANDBY</div><div class="worldlabel"><b>GLOBAL INTELLIGENCE CORE</b>DRAG TO ROTATE · EXPLORER MODE</div><div class="command"><button class="ctrl" id="mic" aria-label="Speak to JARVIS" title="Speak to JARVIS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button><input id="input" placeholder="Give me an instruction, Sir..." autocomplete="off"><button class="ctrl send" id="send">TRANSMIT ↗</button></div></div>
+<div class="world" id="world"><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbitpath"></div><div class="earthfallback" id="earthFallback"></div><canvas id="earthCanvas" aria-label="Realistic interactive 3D Earth"></canvas><div class="coordinates">LAT <span id="lat">30.2672° N</span><br>LON <span id="lon">97.7431° W</span><br>ALT 000 KM</div><div class="coordinates right">GLOBAL<br>NETWORK<br>STANDBY</div><div class="worldlabel"><b>GLOBAL INTELLIGENCE CORE</b>DRAG TO ROTATE · EXPLORER MODE</div></div>
 <div class="readouts"><div class="readout"><strong id="timeRead">--:--</strong><span>LOCAL TIME</span></div><div class="readout"><strong>EARTH / 01</strong><span>PLANETARY VISUAL</span></div><div class="readout"><strong id="sessionRead">STANDBY</strong><span>SESSION STATE</span></div></div>
 </div>
 <section class="panelpage" id="panelpage"></section>
 </main>
 <aside class="right">
-<section class="glass"><div class="glasshead"><b>JARVIS · COMMUNICATION</b><span id="chatState">READY</span></div><div class="avatarbox"><div class="avatar" id="jarvisAvatar" aria-label="JARVIS holographic avatar"><svg class="avatar-art" viewBox="0 0 120 140" role="img" aria-hidden="true"><defs>
+<section class="glass"><div class="glasshead"><b>JARVIS · LIVE RESPONSE</b><span id="chatState">READY</span></div><p class="comm" id="welcome">Good day, Sir. <strong>All visual systems are ready.</strong> My AI core is awaiting connection.</p><div class="log" id="log"><div class="msg">JARVIS interface initialized. Awaiting command.</div></div></section><section class="glass"><div class="glasshead"><b>HOLOGRAPHIC AVATAR</b><span id="avatarPanelState">STANDBY</span></div><div class="avatarbox"><div class="avatar" id="jarvisAvatar" aria-label="JARVIS holographic avatar"><svg class="avatar-art" viewBox="0 0 120 140" role="img" aria-hidden="true"><defs>
 <linearGradient id="jarvisGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2fbff" stop-opacity=".54"/><stop offset=".36" stop-color="#80e8f7" stop-opacity=".23"/><stop offset=".72" stop-color="#2d9fca" stop-opacity=".18"/><stop offset="1" stop-color="#b6f8ff" stop-opacity=".38"/></linearGradient>
 <linearGradient id="faceLight" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#d7fbff" stop-opacity=".56"/><stop offset=".48" stop-color="#77dff0" stop-opacity=".2"/><stop offset="1" stop-color="#2b8fb9" stop-opacity=".42"/></linearGradient>
 <linearGradient id="hairLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2fcff" stop-opacity=".65"/><stop offset=".55" stop-color="#55c8e2" stop-opacity=".3"/><stop offset="1" stop-color="#1b719c" stop-opacity=".5"/></linearGradient>
@@ -92,12 +105,9 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 <!-- subtle holographic scan detail -->
 <path d="M17 108 L103 108 M23 119 L97 119 M31 131 L89 131" stroke="#8beaff" stroke-opacity=".2" stroke-width=".7" stroke-dasharray="2 4"/>
 <path d="M30 45 L30 79 M90 45 L90 79" stroke="#9defff" stroke-opacity=".26" stroke-width=".7"/>
-</svg><canvas class="avatar-particles" id="avatarParticles" aria-hidden="true"></canvas><i class="particle-field"></i></div><div class="avatarcopy"><b id="avatarTitle">HOLOGRAPHIC PROJECTION</b><span id="avatarText">Visual interface standing by, Sir.</span><div class="statusline"><i></i></div></div></div><p class="comm" id="welcome">Good day, Sir. <strong>All visual systems are ready.</strong> My AI core is awaiting connection.</p><div class="log" id="log"><div class="msg">JARVIS interface initialized. Awaiting command.</div></div></section>
-<section class="glass"><div class="glasshead"><b>LIVE SYSTEM MONITOR</b><span>LOCAL STATUS</span></div><div class="minirow"><span>Visual engine</span><b>ACTIVE</b></div><div class="minirow"><span>Voice interface</span><b id="voiceState">READY</b></div><div class="minirow"><span>AI connection</span><b>NOT LINKED</b></div><div class="minirow"><span>Memory core</span><b>NOT LINKED</b></div></section>
-<section class="glass"><div class="glasshead"><b>RECENT ACTIVITY</b><span>SESSION</span></div><div class="minirow"><span>Interface</span><b>INITIALIZED</b></div><div class="minirow"><span>3D Earth</span><b id="earthState">LOADING</b></div><div class="minirow"><span>Permissions</span><b>NOT REQUESTED</b></div></section>
+</svg><canvas class="avatar-particles" id="avatarParticles" aria-hidden="true"></canvas><i class="particle-field"></i></div><div class="avatarcopy"><b id="avatarTitle">HOLOGRAPHIC PROJECTION</b><span id="avatarText">Visual interface standing by, Sir.</span><div class="statusline"><i></i></div></div></div></section>
 </aside>
-</div>
-<footer class="bottom"><div class="bottomleft"><b>COMMAND CHANNEL / 01</b>SECURE LOCAL INTERFACE · AI CORE PENDING</div><div class="bottomright"><button class="statebtn" id="activate">ACTIVATE</button><button class="statebtn" id="standby">STANDBY</button></div></footer>
+<footer class="bottom"><div class="bottomleft"><b>COMMAND CHANNEL / 01</b>SECURE LOCAL INTERFACE · AI CORE PENDING</div><div class="command"><button class="ctrl" id="mic" aria-label="Speak to JARVIS" title="Speak to JARVIS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button><input id="input" placeholder="Give me an instruction, Sir..." autocomplete="off"><button class="ctrl send" id="send">TRANSMIT ↗</button></div><div class="bottomright"><button class="statebtn" id="activate">ACTIVATE</button><button class="statebtn" id="standby">STANDBY</button></div></footer>
 </div><div class="toast" id="toast"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
