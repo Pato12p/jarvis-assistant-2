@@ -185,7 +185,7 @@ function initCore(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(34,Math.max(.5,(canvas.clientWidth||600)/(canvas.clientHeight||420)),.1,100);camera.position.set(0,0,5.7);
-  const rig=new THREE.Group();scene.add(rig);
+  const rig=new THREE.Group();rig.scale.setScalar(1.10);scene.add(rig);
   const cyan=0x69dcff,ice=0xc8f7ff,blue=0x147eae;
   // A layered, translucent plasma sphere rather than a solid geometric object.
   const shell=new THREE.Mesh(new THREE.SphereGeometry(.88,96,72),new THREE.MeshPhysicalMaterial({color:0x1b7898,metalness:.18,roughness:.2,transmission:.72,transparent:true,opacity:.17,thickness:.65,clearcoat:1,clearcoatRoughness:.12,side:THREE.DoubleSide,depthWrite:false}));rig.add(shell);
