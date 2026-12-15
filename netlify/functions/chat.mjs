@@ -1,4 +1,4 @@
-const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
 
@@ -82,7 +82,7 @@ export default async (request) => {
   let lastModel = MODELS[0];
   for (let modelIndex = 0; modelIndex < MODELS.length; modelIndex++) {
     const model = MODELS[modelIndex];
-    const attempts = modelIndex === 0 ? 2 : 1;
+    const attempts = 2;
     for (let attempt = 0; attempt < attempts; attempt++) {
       try {
         const { response, result } = await requestModel(model, contents, apiKey);
@@ -114,6 +114,7 @@ export default async (request) => {
           return json({ error: message, diagnostic: { providerStatus: response.status } }, status);
         }
 
+        if (response.status === 429) break;
         if (attempt + 1 < attempts) {
           await new Promise((resolve) => setTimeout(resolve, retryDelay(response, attempt)));
         }
@@ -130,7 +131,9 @@ export default async (request) => {
 
   console.warn("JARVIS Gemini fallback exhausted", JSON.stringify({ model: lastModel, status: lastStatus }));
   return json({
-    error: "JARVIS's primary AI service is temporarily busy, and the backup model could not respond. Please try again in a moment.",
+    error: lastStatus === 429
+      ? "JARVIS is temporarily rate-limited by Google AI. The available model quota may be exhausted. Please wait a little and try again; the server will automatically try backup models next time."
+      : "JARVIS's AI service is temporarily unavailable. Please try again in a moment.",
     diagnostic: { providerStatus: lastStatus }
   }, 503);
 };
