@@ -51,6 +51,25 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 .right .glass:nth-child(2) .avatarcopy{max-width:115px}
 @media(max-width:1050px){.bottom{grid-template-columns:155px minmax(250px,1fr)}.bottom .command{grid-column:2}.bottomright{grid-column:2}.right{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.right .glass:first-child,.right .glass:nth-child(2){grid-column:span 1;min-height:180px}}
 @media(max-width:680px){.bottom{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding-top:9px}.bottomleft{display:none}.bottom .command{width:100%}.bottomright{justify-content:center}.right{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0;border:0}.right .glass:first-child,.right .glass:nth-child(2){grid-column:span 1;min-height:0}.right .glass:nth-child(2) .avatarbox{flex-direction:column;gap:4px;min-height:120px}.right .glass:nth-child(2) .avatar{width:84px;height:100px}.right .glass:nth-child(2) .avatarcopy{text-align:center;font-size:8px}}
+
+/* FINAL COMMAND-DECK ARRANGEMENT */
+.bodygrid{grid-template-columns:170px minmax(0,1fr) 270px;gap:18px;align-items:stretch;min-height:0}
+.center{min-height:0;overflow:visible}
+#assistantView{justify-content:flex-start;gap:12px}
+.world{flex:1 1 auto;min-height:300px;max-height:620px;width:min(100%,720px)}
+.world>.command{position:static;transform:none;left:auto;bottom:auto;width:min(88%,620px);margin:0 auto;z-index:8}
+.readouts{display:none!important}
+.right{height:100%;min-height:480px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);padding:12px 0 12px 14px}
+.right .glass:first-child{flex:1 1 auto;min-height:180px}
+.right .glass:nth-child(2){flex:0 0 auto;min-height:190px;margin-top:auto;align-self:stretch}
+.right .glass:nth-child(2) .avatarbox{justify-content:flex-end;min-height:145px}
+.right .glass:nth-child(2) .avatar{width:116px;height:136px}
+.right .glass:nth-child(2) .avatarcopy{max-width:120px}
+.leftactions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.leftactions .statebtn{flex:1;min-width:0;padding:8px 5px;font-size:7px}
+@media(max-width:900px){.bodygrid{grid-template-columns:125px minmax(0,1fr) 220px;gap:10px}.right{padding-left:10px}.world{min-height:280px}.world>.command{width:94%}}
+@media(max-width:680px){.bodygrid{grid-template-columns:1fr;gap:10px}.left{display:none}.center{min-height:470px}.centerhead{padding:8px 2px 0}.world{min-height:300px;max-height:430px;width:100%}.world>.command{width:96%}.right{height:auto;min-height:0;display:flex;flex-direction:column;border:0;border-top:1px solid var(--line);padding:10px 0 0}.right .glass:first-child{min-height:145px;max-height:220px}.right .glass:nth-child(2){min-height:160px;margin-top:0}.right .glass:nth-child(2) .avatarbox{justify-content:flex-end;min-height:120px}.right .glass:nth-child(2) .avatar{width:96px;height:112px}.right .glass:nth-child(2) .avatarcopy{max-width:130px}}
+
 </style>
 </head>
 <body><div class="space"></div><div class="scanlines"></div>
@@ -62,11 +81,12 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 <div class="bodygrid">
 <aside class="left"><div class="sectiontag">Command interface</div><nav class="nav" id="nav">
 <button class="active" data-page="assistant"><span class="ico">⌘</span>Assistant</button><button data-page="projects"><span class="ico">▤</span>Projects</button><button data-page="vision"><span class="ico">◎</span>Vision</button><button data-page="memory"><span class="ico">◈</span>Memory</button><button data-page="explorer"><span class="ico">◉</span>Explorer</button><button data-page="models"><span class="ico">⟁</span>AI Models</button><button data-page="settings"><span class="ico">⚙</span>Settings</button>
-</nav><div class="leftbottom"><div class="sectiontag">System diagnostics</div><div class="minirow"><span>Interface</span><b>ONLINE</b></div><div class="minirow"><span>AI core</span><b>OFFLINE</b></div><div class="minirow"><span>Memory</span><b>STANDBY</b></div><div class="minirow"><span>Security</span><b>LOCAL</b></div></div></aside>
+</nav><div class="leftbottom"><div class="sectiontag">System diagnostics</div><div class="minirow"><span>Interface</span><b>ONLINE</b></div><div class="minirow"><span>AI core</span><b>OFFLINE</b></div><div class="minirow"><span>Memory</span><b>STANDBY</b></div><div class="minirow"><span>Security</span><b>LOCAL</b></div><div class="leftactions"><button class="statebtn" id="activate">ACTIVATE</button><button class="statebtn" id="standby">STANDBY</button></div></div></aside>
 <main class="center">
 <div class="centerhead"><div><h1 id="pageTitle">GOOD DAY, SIR.</h1><p id="pageSub">PERSONAL INTELLIGENCE · COMMAND DECK</p></div><span class="mode" id="modePill">STANDBY MODE</span></div>
 <div id="assistantView" style="width:100%;display:flex;flex-direction:column;align-items:center;flex:1;min-height:0">
 <div class="world" id="world"><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbitpath"></div><div class="earthfallback" id="earthFallback"></div><canvas id="earthCanvas" aria-label="Realistic interactive 3D Earth"></canvas><div class="coordinates">LAT <span id="lat">30.2672° N</span><br>LON <span id="lon">97.7431° W</span><br>ALT 000 KM</div><div class="coordinates right">GLOBAL<br>NETWORK<br>STANDBY</div><div class="worldlabel"><b>GLOBAL INTELLIGENCE CORE</b>DRAG TO ROTATE · EXPLORER MODE</div></div>
+<div class="command"><button class="ctrl" id="mic" aria-label="Speak to JARVIS" title="Speak to JARVIS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button><input id="input" placeholder="Give me an instruction, Sir..." autocomplete="off"><button class="ctrl send" id="send">TRANSMIT ↗</button></div>
 <div class="readouts"><div class="readout"><strong id="timeRead">--:--</strong><span>LOCAL TIME</span></div><div class="readout"><strong>EARTH / 01</strong><span>PLANETARY VISUAL</span></div><div class="readout"><strong id="sessionRead">STANDBY</strong><span>SESSION STATE</span></div></div>
 </div>
 <section class="panelpage" id="panelpage"></section>
@@ -107,7 +127,7 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 <path d="M30 45 L30 79 M90 45 L90 79" stroke="#9defff" stroke-opacity=".26" stroke-width=".7"/>
 </svg><canvas class="avatar-particles" id="avatarParticles" aria-hidden="true"></canvas><i class="particle-field"></i></div><div class="avatarcopy"><b id="avatarTitle">HOLOGRAPHIC PROJECTION</b><span id="avatarText">Visual interface standing by, Sir.</span><div class="statusline"><i></i></div></div></div></section>
 </aside>
-<footer class="bottom"><div class="bottomleft"><b>COMMAND CHANNEL / 01</b>SECURE LOCAL INTERFACE · AI CORE PENDING</div><div class="command"><button class="ctrl" id="mic" aria-label="Speak to JARVIS" title="Speak to JARVIS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button><input id="input" placeholder="Give me an instruction, Sir..." autocomplete="off"><button class="ctrl send" id="send">TRANSMIT ↗</button></div><div class="bottomright"><button class="statebtn" id="activate">ACTIVATE</button><button class="statebtn" id="standby">STANDBY</button></div></footer>
+
 </div><div class="toast" id="toast"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
