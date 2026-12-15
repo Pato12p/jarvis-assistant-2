@@ -1,4 +1,4 @@
-const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
 const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" };
 
