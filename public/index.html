@@ -81,7 +81,7 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 .core-rings i:nth-child(2){inset:18%;transform:rotateY(68deg) rotateZ(-28deg)}.core-rings i:nth-child(3){inset:2%;transform:rotateX(75deg) rotateZ(-35deg);border-color:rgba(120,220,245,.07)}
 .corecaption{position:absolute;z-index:4;top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-align:center;text-shadow:0 0 12px rgba(79,205,238,.7),0 0 28px rgba(35,174,224,.45)}
 .corecaption b{font-size:clamp(14px,2.2vw,19px);font-weight:500;letter-spacing:.34em;padding-left:.34em;color:#d3f8ff}.corecaption span{font-size:6px;letter-spacing:.24em;color:#82b7ca}
-@media(max-width:680px){.world{min-height:300px;max-height:430px}.core-rings{width:70%}.corecaption{bottom:5%}}
+@media(max-width:680px){.world{min-height:300px;max-height:430px}.core-rings{width:70%}.corecaption{top:50%;bottom:auto}}
 </style>
 </head>
 <body><div class="space"></div><div class="scanlines"></div>
@@ -97,7 +97,7 @@ body{background:radial-gradient(ellipse at 50% 46%,rgba(9,24,39,.42) 0%,rgba(2,8
 <main class="center">
 <div class="centerhead"><div><h1 id="pageTitle">GOOD DAY, SIR.</h1><p id="pageSub">PERSONAL INTELLIGENCE · COMMAND DECK</p></div><span class="mode" id="modePill">STANDBY MODE</span></div>
 <div id="assistantView" style="width:100%;display:flex;flex-direction:column;align-items:center;flex:1;min-height:0">
-<div class="world" id="world"><div class="core-aura"></div><div class="core-rings"><i></i><i></i><i></i></div><canvas id="coreCanvas" aria-label="Three-dimensional JARVIS holographic core"></canvas><div class="corecaption"><b>J.A.R.V.I.S.</b><span>PERSONAL INTELLIGENCE CORE</span></div></div>
+<div class="world" id="world"><div class="core-aura"></div><div class="core-rings"><i></i><i></i><i></i></div><canvas id="coreCanvas" aria-label="Three-dimensional JARVIS holographic core"></canvas><div class="corecaption"><b>JARVIS</b><span>PERSONAL INTELLIGENCE CORE</span></div></div>
 <div class="command"><button class="ctrl" id="mic" aria-label="Speak to JARVIS" title="Speak to JARVIS"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button><input id="input" placeholder="Give me an instruction, Sir..." autocomplete="off"><button class="ctrl send" id="send">TRANSMIT ↗</button></div>
 <div class="readouts"><div class="readout"><strong id="timeRead">--:--</strong><span>LOCAL TIME</span></div><div class="readout"><strong>CORE / 01</strong><span>HOLOGRAPHIC CORE</span></div><div class="readout"><strong id="sessionRead">STANDBY</strong><span>SESSION STATE</span></div></div>
 </div>
