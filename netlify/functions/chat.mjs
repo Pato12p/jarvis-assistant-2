@@ -19,7 +19,7 @@ function retryDelay(response, attempt) {
 async function requestModel(model, contents, apiKey, memoryContext = "") {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 18000);
+  const timeout = setTimeout(() => controller.abort(), 22000);
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -88,7 +88,7 @@ export default async (request) => {
   let lastModel = MODELS[0];
   for (let modelIndex = 0; modelIndex < MODELS.length; modelIndex++) {
     const model = MODELS[modelIndex];
-    const attempts = 2;
+    const attempts = 1;
     for (let attempt = 0; attempt < attempts; attempt++) {
       try {
         const { response, result } = await requestModel(model, contents, apiKey, memoryContext);
